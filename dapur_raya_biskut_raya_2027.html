@@ -1,0 +1,1249 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dapur Raya: Biskut Raya 2027 • Rumah Pengasih Warga Prihatin</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ivory: '#FFFDF7',
+            cream: '#F8F3E6',
+            emeraldRaya: '#14453D',
+            emeraldLight: '#1E5E53',
+            goldRaya: '#D4AF37',
+            goldSoft: '#E9D69B',
+            ink: '#242B28',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          boxShadow: {
+            soft: '0 10px 30px -12px rgba(20, 69, 61, 0.12)',
+            card: '0 6px 20px -8px rgba(20, 69, 61, 0.08)',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #FFFDF7;
+      color: #242B28;
+      font-family: 'Inter', sans-serif;
+    }
+
+    /* Subtle Islamic geometric pattern overlay */
+    .raya-pattern {
+      background-image: radial-gradient(rgba(212, 175, 55, 0.18) 1px, transparent 1px),
+                        radial-gradient(rgba(212, 175, 55, 0.12) 1px, #14453D 1px);
+      background-size: 32px 32px;
+      background-position: 0 0, 16px 16px;
+    }
+
+    .gold-divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #D4AF37, transparent);
+    }
+
+    /* Custom smooth scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F8F3E6;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #C9B77D;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #B59F5D;
+    }
+
+    .modal-backdrop {
+      animation: fadeIn 0.2s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    .modal-panel {
+      animation: slideUp 0.25s ease-out;
+    }
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(16px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-ivory text-ink selection:bg-goldRaya/30">
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed top-20 right-4 z-50 hidden max-w-sm rounded-xl border border-goldRaya/40 bg-emeraldRaya px-4 py-3 text-sm font-medium text-ivory shadow-lg transition-all duration-300"></div>
+
+  <!-- Top Navigation & Mode Switcher -->
+  <header class="sticky top-0 z-40 border-b border-goldRaya/25 bg-ivory/95 backdrop-blur-md">
+    <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
+      <div class="flex items-center gap-3">
+        <!-- Mini Chef / Raya Crescent Icon -->
+        <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-emeraldRaya text-goldRaya shadow-sm">
+          <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+            <path d="M19 3v4"/><path d="M21 5h-4"/>
+          </svg>
+        </div>
+        <div>
+          <p class="font-serif text-xl font-bold leading-none tracking-wide text-emeraldRaya">Dapur Raya</p>
+          <p class="text-[11px] font-medium uppercase tracking-wider text-amber-800/80">Edisi 2027 • RPWP</p>
+        </div>
+      </div>
+
+      <!-- Mode Switcher Tabs -->
+      <nav class="flex rounded-xl border border-goldRaya/35 bg-cream p-1 shadow-inner" aria-label="Tukar paparan">
+        <button
+          id="tab-customer"
+          type="button"
+          onclick="switchView('customer')"
+          class="flex items-center gap-2 rounded-lg px-3.5 py-2 text-xs font-semibold transition sm:px-4 sm:text-sm bg-emeraldRaya text-ivory shadow-sm"
+        >
+          <span>Katalog &amp; Tempahan</span>
+        </button>
+        <button
+          id="tab-admin"
+          type="button"
+          onclick="switchView('admin')"
+          class="hidden items-center gap-2 rounded-lg px-3.5 py-2 text-xs font-semibold transition sm:px-4 sm:text-sm text-emeraldRaya hover:bg-white/60"
+        >
+          <span>Pengurusan Produk (Admin)</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Banner -->
+  <section class="raya-pattern relative overflow-hidden border-b border-goldRaya/40 bg-emeraldRaya text-ivory">
+    <!-- Decorative Lantern SVG Left & Right -->
+    <svg class="pointer-events-none absolute -top-2 left-4 hidden h-28 w-14 text-goldRaya/40 md:block" viewBox="0 0 64 128" fill="none">
+      <line x1="32" y1="0" x2="32" y2="34" stroke="currentColor" stroke-width="2"/>
+      <path d="M20 42C20 35 44 35 44 42L48 56L42 96C42 104 22 104 22 96L16 56L20 42Z" stroke="currentColor" stroke-width="2" fill="rgba(212,175,55,0.12)"/>
+      <circle cx="32" cy="70" r="8" fill="currentColor" fill-opacity="0.35"/>
+      <path d="M26 102L32 114L38 102" stroke="currentColor" stroke-width="2"/>
+    </svg>
+    <svg class="pointer-events-none absolute -top-2 right-4 hidden h-28 w-14 text-goldRaya/40 md:block" viewBox="0 0 64 128" fill="none">
+      <line x1="32" y1="0" x2="32" y2="34" stroke="currentColor" stroke-width="2"/>
+      <path d="M20 42C20 35 44 35 44 42L48 56L42 96C42 104 22 104 22 96L16 56L20 42Z" stroke="currentColor" stroke-width="2" fill="rgba(212,175,55,0.12)"/>
+      <circle cx="32" cy="70" r="8" fill="currentColor" fill-opacity="0.35"/>
+      <path d="M26 102L32 114L38 102" stroke="currentColor" stroke-width="2"/>
+    </svg>
+
+    <div class="relative mx-auto max-w-4xl px-4 py-12 text-center sm:px-6 sm:py-16">
+      <span class="inline-flex items-center gap-2 rounded-full border border-goldRaya/50 bg-emeraldLight/70 px-4 py-1 text-xs font-medium tracking-wider text-goldSoft uppercase">
+        ✦ Rumah Pengasih Warga Prihatin ✦
+      </span>
+      <h1 class="mt-4 font-serif text-4xl font-bold tracking-tight text-ivory sm:text-5xl md:text-6xl">
+        Dapur Raya: <span class="text-goldRaya">Biskut Raya 2027</span>
+      </h1>
+      <p class="mt-3 text-sm font-medium italic text-goldSoft sm:text-base md:text-lg">
+        “Biskut ‘Homemade’ Hasil Air Tangan Anak-Anak Rumah Pengasih Warga Prihatin”
+      </p>
+      <div class="gold-divider mx-auto mt-6 w-48"></div>
+      <p class="mx-auto mt-5 max-w-2xl text-xs leading-relaxed text-ivory/85 sm:text-sm">
+        Setiap balang biskut yang anda tempah membawa senyuman, kemahiran, dan rezeki berterusan buat anak-anak kami. Pilih kegemaran keluarga anda dan hantar tempahan terus secara dalam talian.
+      </p>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <main class="mx-auto w-full max-w-7xl flex-1 px-4 py-8 sm:px-6 lg:px-8">
+
+    <!-- ==================== CUSTOMER VIEW ==================== -->
+    <div id="view-customer" class="block">
+      <!-- Blog-Style Editorial Intro Card -->
+      <article class="mb-8 rounded-2xl border border-goldRaya/30 bg-cream/70 p-5 shadow-card sm:p-7">
+        <div class="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+          <div class="max-w-3xl">
+            <p class="text-xs font-semibold uppercase tracking-widest text-emeraldRaya/80">Catatan Dapur • Edisi 2027</p>
+            <h2 class="mt-1 font-serif text-2xl font-bold text-emeraldRaya sm:text-3xl">
+              Assalamualaikum &amp; Selamat Menyambut Musim Raya 2027
+            </h2>
+            <p class="mt-2 text-sm leading-relaxed text-ink/80">
+              Tahun ini, Dapur Raya kembali dengan sentuhan resipi baharu dan pembungkusan yang lebih praktikal. Atas permintaan ramai, siri <strong>Midnight &amp; Snowy Pistachio Shortbread</strong> kini hadir dalam pek 24 keping (RM35), manakala <strong>Red Velvet</strong>, <strong>Choc Chip</strong>, dan <strong>Biskut Kelapa</strong> ditawarkan pada harga istimewa RM30 sebalang. Terima kasih kerana sentiasa menyokong usaha kecil kami.
+            </p>
+          </div>
+          <div class="flex shrink-0 flex-wrap gap-2">
+            <a href="#order-panel" class="inline-flex items-center justify-center rounded-xl bg-emeraldRaya px-4 py-2.5 text-xs font-semibold text-ivory shadow-sm transition hover:bg-emeraldLight sm:text-sm">
+              Lihat Ringkasan (<span id="hero-cart-count" class="mx-1">0</span>)
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <div class="grid grid-cols-1 gap-8 lg:grid-cols-12">
+        <!-- Product Catalog Grid -->
+        <section class="lg:col-span-8">
+          <div class="mb-4 flex items-center justify-between">
+            <div>
+              <h3 class="font-serif text-2xl font-bold text-emeraldRaya sm:text-3xl">Senarai Biskut Raya</h3>
+              <p class="text-xs text-ink/65 sm:text-sm">Tekan butang + atau − untuk menambah bilangan balang ke dalam tempahan.</p>
+            </div>
+            <span id="active-product-count" class="rounded-full border border-goldRaya/40 bg-cream px-3 py-1 text-xs font-semibold text-emeraldRaya">
+              0 produk aktif
+            </span>
+          </div>
+
+          <div id="catalog-grid" class="grid grid-cols-1 gap-5 sm:grid-cols-2">
+            <!-- Rendered via JS -->
+          </div>
+        </section>
+
+        <!-- Sticky Order Summary & Checkout Panel -->
+        <aside id="order-panel" class="lg:col-span-4">
+          <div class="sticky top-24 space-y-6">
+            <!-- Cart Summary -->
+            <div class="rounded-2xl border border-goldRaya/35 bg-white p-5 shadow-soft">
+              <div class="flex items-center justify-between border-b border-cream pb-3">
+                <h3 class="font-serif text-2xl font-bold text-emeraldRaya">Ringkasan Tempahan</h3>
+                <button
+                  type="button"
+                  onclick="clearCart()"
+                  class="text-xs font-medium text-amber-800 underline-offset-2 hover:underline"
+                >
+                  Kosongkan
+                </button>
+              </div>
+
+              <div id="cart-items-list" class="my-4 max-h-60 space-y-3 overflow-y-auto pr-1">
+                <!-- Rendered via JS -->
+              </div>
+
+              <div class="border-t border-goldRaya/30 pt-3">
+                <div class="flex items-baseline justify-between">
+                  <span class="text-sm font-medium text-ink/80">Jumlah Balang</span>
+                  <span id="cart-total-qty" class="text-sm font-semibold text-emeraldRaya">0 balang</span>
+                </div>
+                <div class="mt-2 flex items-baseline justify-between">
+                  <span class="font-serif text-xl font-bold text-emeraldRaya">Jumlah Bayaran</span>
+                  <span id="cart-grand-total" class="text-xl font-bold text-emeraldRaya">RM 0.00</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Checkout Form & QR Payment -->
+            <form id="checkout-form" onsubmit="handleCheckoutSubmit(event)" class="rounded-2xl border border-goldRaya/35 bg-white p-5 shadow-soft space-y-4">
+              <div class="border-b border-cream pb-2">
+                <h3 class="font-serif text-2xl font-bold text-emeraldRaya">Borang Tempahan</h3>
+                <p class="text-xs text-ink/65">Sila lengkapkan maklumat pengambilan anda.</p>
+              </div>
+
+              <div>
+                <label for="cust-name" class="mb-1 block text-xs font-semibold text-emeraldRaya">1. Nama Penuh *</label>
+                <input
+                  id="cust-name"
+                  type="text"
+                  required
+                  placeholder="Contoh: Aminah binti Abdullah"
+                  class="w-full rounded-xl border border-goldRaya/40 bg-ivory px-3.5 py-2.5 text-sm outline-none transition focus:border-emeraldRaya focus:ring-2 focus:ring-emeraldRaya/15"
+                />
+              </div>
+
+              <div>
+                <label for="cust-phone" class="mb-1 block text-xs font-semibold text-emeraldRaya">2. Nombor Telefon *</label>
+                <input
+                  id="cust-phone"
+                  type="tel"
+                  required
+                  placeholder="Contoh: 012-345 6789"
+                  class="w-full rounded-xl border border-goldRaya/40 bg-ivory px-3.5 py-2.5 text-sm outline-none transition focus:border-emeraldRaya focus:ring-2 focus:ring-emeraldRaya/15"
+                />
+              </div>
+
+              <div>
+                <label for="cust-date" class="mb-1 block text-xs font-semibold text-emeraldRaya">3. Tarikh Pengambilan *</label>
+                <input
+                  id="cust-date"
+                  type="date"
+                  required
+                  class="w-full rounded-xl border border-goldRaya/40 bg-ivory px-3.5 py-2.5 text-sm outline-none transition focus:border-emeraldRaya focus:ring-2 focus:ring-emeraldRaya/15"
+                />
+              </div>
+
+              <!-- DuitNow QR Payment Box -->
+              <div class="rounded-xl border border-goldRaya/40 bg-cream/70 p-4 text-center">
+                <p class="text-xs font-bold uppercase tracking-wider text-emeraldRaya">Pembayaran DuitNow / QR Code</p>
+                <p class="mt-1 text-[11px] text-ink/75">
+                  Imbas QR di bawah mengikut jumlah <strong id="qr-total-display" class="text-emeraldRaya">RM 0.00</strong> &amp; simpan resit anda.
+                </p>
+                <div id="customer-qr-container" class="mx-auto mt-3 flex w-full max-w-[260px] items-center justify-center overflow-hidden rounded-xl border-2 border-white bg-white p-1.5 shadow-sm">
+                  <!-- QR Code Card or Uploaded Image injected here -->
+                </div>
+                <p class="mt-2 text-[11px] font-semibold text-emeraldRaya">DAPUR RAYA PRIHATIN • Affin Bank / Affin Islamic</p>
+                <label class="mt-3 flex cursor-pointer items-center justify-center gap-2 text-xs text-ink/80">
+                  <input id="payment-confirmed" type="checkbox" class="h-4 w-4 rounded border-goldRaya text-emeraldRaya focus:ring-emeraldRaya" />
+                  <span>Saya telah membuat bayaran / simpan resit</span>
+                </label>
+              </div>
+
+              <!-- Action Buttons -->
+              <div class="space-y-2 pt-1">
+                <button
+                  type="submit"
+                  class="flex w-full items-center justify-center gap-2 rounded-xl bg-emeraldRaya px-4 py-3 text-sm font-semibold text-ivory shadow-sm transition hover:bg-emeraldLight active:scale-[0.99]"
+                >
+                  <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.47 0 .11 5.36.11 11.95c0 2.11.55 4.17 1.6 5.99L0 24l6.24-1.64a11.9 11.9 0 0 0 5.82 1.49h.01c6.59 0 11.95-5.36 11.95-11.95 0-3.19-1.24-6.19-3.5-8.42zM12.06 21.82h-.01a9.86 9.86 0 0 1-5.03-1.38l-.36-.21-3.7.97.99-3.61-.23-.37a9.86 9.86 0 0 1-1.51-5.27c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 6.99 2.9a9.83 9.83 0 0 1 2.9 6.99c0 5.45-4.44 9.87-9.94 9.87zm5.42-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.49s1.07 2.89 1.22 3.09c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/>
+                  </svg>
+                  Hantar Tempahan &amp; Summary ke WhatsApp
+                </button>
+              </div>
+            </form>
+          </div>
+        </aside>
+      </div>
+    </div>
+
+    <!-- ==================== ADMIN VIEW ==================== -->
+    <div id="view-admin" class="hidden space-y-8">
+      <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-widest text-amber-800/80">Panel Pentadbir</p>
+          <h2 class="font-serif text-3xl font-bold text-emeraldRaya">Pengurusan Produk &amp; QR Code</h2>
+          <p class="text-sm text-ink/70">Tambah, sunting, aktifkan atau nyahaktifkan produk biskut. Semua perubahan disimpan secara automatik di pelayar anda.</p>
+        </div>
+        <button
+          type="button"
+          onclick="resetDefaultData()"
+          class="inline-flex items-center justify-center rounded-xl border border-amber-700/30 bg-cream px-4 py-2 text-xs font-semibold text-amber-900 transition hover:bg-amber-100"
+        >
+          Pulihkan Data Asal 2027
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 gap-6 lg:grid-cols-12">
+        <!-- Add New Product Form -->
+        <section class="rounded-2xl border border-goldRaya/35 bg-white p-5 shadow-soft lg:col-span-7">
+          <h3 class="font-serif text-2xl font-bold text-emeraldRaya">Tambah Produk Baharu</h3>
+          <form id="add-product-form" onsubmit="handleAddProduct(event)" class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div class="sm:col-span-2">
+              <label for="new-name" class="mb-1 block text-xs font-semibold text-emeraldRaya">Nama Biskut *</label>
+              <input id="new-name" type="text" required placeholder="Contoh: Biskut Semperit Susu" class="w-full rounded-xl border border-goldRaya/40 bg-ivory px-3.5 py-2.5 text-sm outline-none focus:border-emeraldRaya" />
+            </div>
+            <div>
+              <label for="new-price" class="mb-1 block text-xs font-semibold text-emeraldRaya">Harga (RM) *</label>
+              <input id="new-price" type="number" step="0.01" min="0.01" required placeholder="30.00" class="w-full rounded-xl border border-goldRaya/40 bg-ivory px-3.5 py-2.5 text-sm outline-none focus:border-emeraldRaya" />
+            </div>
+            <div>
+              <label for="new-pieces" class="mb-1 block text-xs font-semibold text-emeraldRaya">Bilangan Keping *</label>
+              <input id="new-pieces" type="number" min="1" required placeholder="30" class="w-full rounded-xl border border-goldRaya/40 bg-ivory px-3.5 py-2.5 text-sm outline-none focus:border-emeraldRaya" />
+            </div>
+            <div class="sm:col-span-2">
+              <label for="new-desc" class="mb-1 block text-xs font-semibold text-emeraldRaya">Penerangan Ringkas *</label>
+              <textarea id="new-desc" rows="2" required placeholder="Huraian ringkas gaya blog tentang rasa & keistimewaan biskut..." class="w-full rounded-xl border border-goldRaya/40 bg-ivory px-3.5 py-2.5 text-sm outline-none focus:border-emeraldRaya"></textarea>
+            </div>
+            <div>
+              <label for="new-theme" class="mb-1 block text-xs font-semibold text-emeraldRaya">Gaya / Ikon Biskut</label>
+              <select id="new-theme" class="w-full rounded-xl border border-goldRaya/40 bg-ivory px-3.5 py-2.5 text-sm outline-none focus:border-emeraldRaya">
+                <option value="midnight">Coklat Gelap / Pistachio</option>
+                <option value="snowy">Matcha / Pistachio Putih</option>
+                <option value="rose">Ros / Hijau Lembut</option>
+                <option value="tart">Tart Nanas Emas</option>
+                <option value="velvet">Red Velvet</option>
+                <option value="chocchip">Chocolate Chip</option>
+                <option value="coconut">Kelapa Klasik</option>
+              </select>
+            </div>
+            <div>
+              <label for="new-image-file" class="mb-1 block text-xs font-semibold text-emeraldRaya">Gambar Produk (Opsional)</label>
+              <input id="new-image-file" type="file" accept="image/*" class="w-full rounded-xl border border-goldRaya/40 bg-ivory px-3 py-2 text-xs outline-none focus:border-emeraldRaya" />
+            </div>
+            <div class="sm:col-span-2 flex items-end">
+              <button type="submit" class="w-full rounded-xl bg-emeraldRaya px-4 py-2.5 text-sm font-semibold text-ivory shadow-sm transition hover:bg-emeraldLight">
+                + Tambah Produk
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <!-- Custom QR Code Upload -->
+        <section class="rounded-2xl border border-goldRaya/35 bg-white p-5 shadow-soft lg:col-span-5">
+          <h3 class="font-serif text-2xl font-bold text-emeraldRaya">Tetapan QR Code DuitNow</h3>
+          <p class="mt-1 text-xs text-ink/70">Paparan lalai telah ditetapkan kepada DuitNow QR <strong>DAPUR RAYA PRIHATIN</strong>. Anda juga boleh muat naik fail imej QR rasmi (`duitnow-qr.jpg`) di bawah.</p>
+
+          <div id="admin-qr-preview" class="mx-auto mt-4 flex w-full max-w-[240px] items-center justify-center overflow-hidden rounded-xl border-2 border-dashed border-goldRaya/60 bg-cream/60 p-1.5">
+            <!-- Rendered via JS -->
+          </div>
+
+          <div class="mt-4 flex flex-col gap-2 sm:flex-row">
+            <label class="flex flex-1 cursor-pointer items-center justify-center rounded-xl bg-emeraldRaya px-4 py-2.5 text-xs font-semibold text-ivory shadow-sm transition hover:bg-emeraldLight">
+              <span>Muat Naik Imej QR</span>
+              <input id="qr-file-input" type="file" accept="image/*" onchange="handleQrUpload(event)" class="hidden" />
+            </label>
+            <button
+              type="button"
+              onclick="removeCustomQr()"
+              class="rounded-xl border border-goldRaya/40 bg-cream px-4 py-2.5 text-xs font-semibold text-emeraldRaya transition hover:bg-goldSoft/40"
+            >
+              Guna Kad Lalai
+            </button>
+          </div>
+        </section>
+      </div>
+
+      <!-- Product Management Table -->
+      <section class="overflow-hidden rounded-2xl border border-goldRaya/35 bg-white shadow-soft">
+        <div class="flex items-center justify-between border-b border-cream px-5 py-4">
+          <h3 class="font-serif text-2xl font-bold text-emeraldRaya">Senarai Semua Produk</h3>
+          <span id="admin-total-count" class="rounded-full bg-cream px-3 py-1 text-xs font-semibold text-emeraldRaya">0 produk</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full min-w-[680px] text-left text-sm">
+            <thead class="bg-cream/80 text-xs uppercase tracking-wider text-emeraldRaya">
+              <tr>
+                <th class="px-5 py-3 font-semibold">Nama Biskut</th>
+                <th class="px-4 py-3 font-semibold">Harga</th>
+                <th class="px-4 py-3 font-semibold">Kuantiti</th>
+                <th class="px-4 py-3 font-semibold">Status</th>
+                <th class="px-5 py-3 text-right font-semibold">Tindakan</th>
+              </tr>
+            </thead>
+            <tbody id="admin-products-tbody" class="divide-y divide-cream">
+              <!-- Rendered via JS -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Order Confirmation Modal -->
+  <div id="confirm-modal" class="modal-backdrop fixed inset-0 z-50 hidden items-center justify-center bg-black/50 p-4 backdrop-blur-sm">
+    <div class="modal-panel max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-2xl border border-goldRaya/40 bg-ivory p-6 shadow-2xl">
+      <div class="text-center">
+        <div class="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-emeraldRaya text-goldRaya">
+          <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+          </svg>
+        </div>
+        <h3 class="mt-3 font-serif text-3xl font-bold text-emeraldRaya">Ringkasan Tempahan</h3>
+        <p class="mt-1 text-xs text-ink/70">Summary tempahan telah dibuka ke WhatsApp <strong>+6017 735 6219</strong>. Jika tetingkap WhatsApp disekat pelayar, tekan butang di bawah.</p>
+      </div>
+
+      <div id="modal-receipt-body" class="mt-5 rounded-xl border border-goldRaya/30 bg-white p-4 text-sm space-y-3">
+        <!-- Injected via JS -->
+      </div>
+
+      <div class="mt-5 flex flex-col gap-2">
+        <button
+          type="button"
+          onclick="openWhatsAppLink('60177356219')"
+          class="flex w-full items-center justify-center gap-2 rounded-xl bg-emeraldRaya px-4 py-3 text-xs font-semibold text-ivory transition hover:bg-emeraldLight sm:text-sm"
+        >
+          <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.47 0 .11 5.36.11 11.95c0 2.11.55 4.17 1.6 5.99L0 24l6.24-1.64a11.9 11.9 0 0 0 5.82 1.49h.01c6.59 0 11.95-5.36 11.95-11.95 0-3.19-1.24-6.19-3.5-8.42zM12.06 21.82h-.01a9.86 9.86 0 0 1-5.03-1.38l-.36-.21-3.7.97.99-3.61-.23-.37a9.86 9.86 0 0 1-1.51-5.27c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 6.99 2.9a9.83 9.83 0 0 1 2.9 6.99c0 5.45-4.44 9.87-9.94 9.87zm5.42-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.49s1.07 2.89 1.22 3.09c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/>
+          </svg>
+          Hantar Semula ke WhatsApp (+6017 735 6219)
+        </button>
+        <button
+          type="button"
+          onclick="copySummaryText()"
+          class="w-full rounded-xl border border-goldRaya/40 bg-cream px-4 py-2 text-xs font-semibold text-emeraldRaya hover:bg-goldSoft/40"
+        >
+          Salin Teks Summary Order
+        </button>
+      </div>
+      <button
+        type="button"
+        onclick="closeConfirmModal()"
+        class="mt-3 w-full rounded-xl py-2 text-xs font-medium text-ink/65 hover:text-emeraldRaya"
+      >
+        Tutup
+      </button>
+    </div>
+  </div>
+
+  <!-- Edit Product Modal -->
+  <div id="edit-modal" class="modal-backdrop fixed inset-0 z-50 hidden items-center justify-center bg-black/50 p-4 backdrop-blur-sm">
+    <div class="modal-panel w-full max-w-md rounded-2xl border border-goldRaya/40 bg-ivory p-6 shadow-2xl">
+      <h3 class="font-serif text-2xl font-bold text-emeraldRaya">Sunting Produk</h3>
+      <form id="edit-product-form" onsubmit="handleSaveEdit(event)" class="mt-4 space-y-3">
+        <input type="hidden" id="edit-id" />
+        <div>
+          <label for="edit-name" class="mb-1 block text-xs font-semibold text-emeraldRaya">Nama Biskut</label>
+          <input id="edit-name" type="text" required class="w-full rounded-xl border border-goldRaya/40 bg-white px-3.5 py-2 text-sm outline-none focus:border-emeraldRaya" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="edit-price" class="mb-1 block text-xs font-semibold text-emeraldRaya">Harga (RM)</label>
+            <input id="edit-price" type="number" step="0.01" min="0.01" required class="w-full rounded-xl border border-goldRaya/40 bg-white px-3.5 py-2 text-sm outline-none focus:border-emeraldRaya" />
+          </div>
+          <div>
+            <label for="edit-pieces" class="mb-1 block text-xs font-semibold text-emeraldRaya">Bil. Keping</label>
+            <input id="edit-pieces" type="number" min="1" required class="w-full rounded-xl border border-goldRaya/40 bg-white px-3.5 py-2 text-sm outline-none focus:border-emeraldRaya" />
+          </div>
+        </div>
+        <div>
+          <label for="edit-desc" class="mb-1 block text-xs font-semibold text-emeraldRaya">Penerangan</label>
+          <textarea id="edit-desc" rows="2" required class="w-full rounded-xl border border-goldRaya/40 bg-white px-3.5 py-2 text-sm outline-none focus:border-emeraldRaya"></textarea>
+        </div>
+        <div>
+          <label for="edit-image-file" class="mb-1 block text-xs font-semibold text-emeraldRaya">Muat Naik Gambar Baharu (Opsional)</label>
+          <input id="edit-image-file" type="file" accept="image/*" class="w-full rounded-xl border border-goldRaya/40 bg-white px-3 py-2 text-xs outline-none focus:border-emeraldRaya" />
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeEditModal()" class="rounded-xl border border-goldRaya/40 bg-cream px-4 py-2 text-xs font-semibold text-emeraldRaya">Batal</button>
+          <button type="submit" class="rounded-xl bg-emeraldRaya px-4 py-2 text-xs font-semibold text-ivory hover:bg-emeraldLight">Simpan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="mt-12 border-t border-goldRaya/35 bg-emeraldRaya text-ivory">
+    <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-4 py-8 text-center sm:flex-row sm:px-6 sm:text-left lg:px-8">
+      <div>
+        <p class="font-serif text-xl font-bold text-goldRaya">Dapur Raya • Rumah Pengasih Warga Prihatin • Edisi 2027</p>
+        <p class="mt-1 text-xs text-ivory/75">Biskut ‘Homemade’ Hasil Air Tangan Anak-Anak Rumah Pengasih Warga Prihatin</p>
+      </div>
+      <div class="flex flex-wrap items-center justify-center gap-3 text-xs font-medium">
+        <a href="tel:+60177356219" class="rounded-lg border border-goldRaya/40 bg-emeraldLight/70 px-3 py-1.5 text-goldSoft transition hover:bg-goldRaya hover:text-emeraldRaya">
+          +6017 735 6219
+        </a>
+        <a href="tel:+60126940569" class="rounded-lg border border-goldRaya/40 bg-emeraldLight/70 px-3 py-1.5 text-goldSoft transition hover:bg-goldRaya hover:text-emeraldRaya">
+          +6012 694 0569
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const STORAGE_KEY_PRODUCTS = 'dapur_raya_2027_products';
+    const STORAGE_KEY_QR = 'dapur_raya_2027_qr_image';
+    const WHATSAPP_ADMIN_PHONE = '60177356219';
+
+    const DEFAULT_PRODUCTS = [
+      {
+        id: 'midnight-pistachio',
+        name: 'Midnight Pistachio Shortbread',
+        price: 35.00,
+        pieces: 24,
+        description: 'Shortbread coklat gelap mewah yang cair di mulut, ditaburi hirisan pistachio rangup.',
+        theme: 'midnight',
+        image: 'midnight-pistachio.jpg',
+        active: true
+      },
+      {
+        id: 'snowy-pistachio',
+        name: 'Snowy Pistachio Shortbread',
+        price: 35.00,
+        pieces: 24,
+        description: 'Gabungan mentega wangi dan aroma pistachio lembut dengan lapisan coklat putih seakan salju.',
+        theme: 'snowy',
+        image: 'snowy-pistachio.jpg',
+        active: true
+      },
+      {
+        id: 'rose-pistachio',
+        name: 'Biskut Rose Pistachio',
+        price: 42.00,
+        pieces: 36,
+        description: 'Biskut klasik beraroma mawar halus dan kacang pistachio, rangup dan wangi di setiap gigitan.',
+        theme: 'rose',
+        image: 'rose-pistachio.jpg',
+        active: true
+      },
+      {
+        id: 'tart-nanas',
+        name: 'Biskut Tart Nanas',
+        price: 39.00,
+        pieces: 35,
+        description: 'Doh mentega gebu membaluti jem nanas buatan sendiri yang manis masam seimbang.',
+        theme: 'tart',
+        image: 'tart-nanas.jpg',
+        active: true
+      },
+      {
+        id: 'red-velvet',
+        name: 'Biskut Red Velvet',
+        price: 30.00,
+        pieces: 30,
+        description: 'Warna merah baldu menawan dengan rasa koko ringan dan cip coklat putih berkrim.',
+        theme: 'velvet',
+        image: 'red-velvet.jpg',
+        active: true
+      },
+      {
+        id: 'choc-chip',
+        name: 'Biskut Choc Chip',
+        price: 30.00,
+        pieces: 30,
+        description: 'Rangup di luar dengan taburan cip coklat melimpah, kegemaran anak-anak dan dewasa.',
+        theme: 'chocchip',
+        image: 'choc-chip.jpg',
+        active: true
+      },
+      {
+        id: 'kelapa',
+        name: 'Biskut Kelapa',
+        price: 30.00,
+        pieces: 44,
+        description: 'Resipi tradisi kelapa parut panggang yang lemak harum, kini 44 keping setiap balang.',
+        theme: 'coconut',
+        image: 'kelapa.jpg',
+        active: true
+      }
+    ];
+
+    let products = [];
+    let cart = {}; // { productId: quantity }
+    let lastOrderText = '';
+
+    // Official DuitNow QR Card (DAPUR RAYA PRIHATIN - Malaysia National QR - Affin Bank / Affin Islamic)
+    // Automatically loads 'duitnow-qr.jpg' if placed in the same folder, with crisp fallback card matching the uploaded QR poster
+    const DEFAULT_QR_HTML = `
+      <div class="relative w-full overflow-hidden rounded-lg border border-pink-200 bg-white shadow-inner">
+        <img
+          src="duitnow-qr.jpg"
+          alt="DuitNow QR - DAPUR RAYA PRIHATIN"
+          class="w-full h-auto object-contain"
+          onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+        />
+        <div style="display:none;" class="w-full bg-[#ED2E67] p-2 text-center text-white">
+          <div class="rounded-lg bg-white p-2.5 text-ink">
+            <div class="mx-auto flex flex-col items-center">
+              <div class="flex h-8 w-8 items-center justify-center rounded-full bg-[#ED2E67] text-xs font-extrabold text-white">D</div>
+              <p class="mt-1 text-xs font-extrabold tracking-tight text-[#ED2E67]">DuitNow <span class="font-semibold text-ink">QR</span></p>
+              <div class="my-2 flex h-28 w-28 items-center justify-center rounded-md border-2 border-[#ED2E67] bg-pink-50 p-2 text-[10px] font-semibold text-[#ED2E67]">
+                Imbas fail <br> duitnow-qr.jpg
+              </div>
+              <p class="text-[11px] font-extrabold uppercase tracking-wide text-ink">DAPUR RAYA PRIHATIN</p>
+            </div>
+          </div>
+          <p class="py-1.5 text-[10px] font-bold tracking-widest uppercase">Malaysia National QR</p>
+          <div class="rounded-md bg-white px-2 py-1 text-[9px] font-semibold text-sky-900">
+            AFFIN BANK • AFFIN ISLAMIC
+          </div>
+        </div>
+      </div>
+    `;
+
+    // Illustrated SVG thumbnails & product image renderer with fallback
+    function getCookieIllustration(product) {
+      const theme = typeof product === 'string' ? product : (product?.theme || 'chocchip');
+      const imageSrc = typeof product === 'object' ? product?.image : '';
+      const productName = typeof product === 'object' ? product?.name : 'Biskut Raya';
+
+      const themes = {
+        midnight: {
+          bg: 'from-[#3B261C] to-[#21150F]',
+          badge: 'Pistachio Coklat',
+          svg: `
+            <rect x="34" y="48" width="52" height="26" rx="4" fill="#4A2E20" stroke="#D4AF37" stroke-width="1.2"/>
+            <rect x="44" y="34" width="52" height="26" rx="4" fill="#5D3A29" stroke="#E9D69B" stroke-width="1.2"/>
+            <circle cx="58" cy="45" r="3" fill="#8FB957"/><circle cx="72" cy="43" r="2.5" fill="#A6CF6A"/>
+            <circle cx="65" cy="50" r="2.5" fill="#7CA348"/><circle cx="80" cy="49" r="3" fill="#8FB957"/>
+            <circle cx="52" cy="52" r="2" fill="#A6CF6A"/>
+          `
+        },
+        snowy: {
+          bg: 'from-[#DCE7CE] to-[#B7CC9E]',
+          badge: 'Matcha Salju',
+          svg: `
+            <rect x="34" y="48" width="52" height="26" rx="4" fill="#6F8E54" stroke="#FFFFFF" stroke-width="1.5"/>
+            <rect x="44" y="34" width="52" height="26" rx="4" fill="#85A767" stroke="#FFFDF7" stroke-width="2"/>
+            <rect x="44" y="34" width="52" height="8" rx="3" fill="#FFFDF7" opacity="0.9"/>
+            <circle cx="57" cy="46" r="2.5" fill="#4F6B36"/><circle cx="74" cy="47" r="3" fill="#4F6B36"/><circle cx="66" cy="42" r="2" fill="#A7C984"/>
+          `
+        },
+        rose: {
+          bg: 'from-[#E9EFE1] to-[#D4E2C7]',
+          badge: 'Aroma Mawar',
+          svg: `
+            <circle cx="60" cy="54" r="24" fill="#A3C288" stroke="#6E8E57" stroke-width="1.5"/>
+            <circle cx="60" cy="54" r="16" fill="#B8D49E" stroke="#FFFDF7" stroke-width="1.2" stroke-dasharray="4 3"/>
+            <circle cx="60" cy="54" r="7" fill="#D98B95"/>
+            <circle cx="60" cy="54" r="3" fill="#F2C6CC"/>
+          `
+        },
+        tart: {
+          bg: 'from-[#F9EBC4] to-[#E9CD82]',
+          badge: 'Jem Nanas',
+          svg: `
+            <rect x="34" y="42" width="52" height="28" rx="14" fill="#E8B954" stroke="#B77E1F" stroke-width="1.5"/>
+            <ellipse cx="60" cy="56" rx="12" ry="8" fill="#A85A14"/>
+            <path d="M44 44 L48 68 M54 42 L58 70 M64 42 L68 70 M74 44 L78 68" stroke="#F8DA8B" stroke-width="2" opacity="0.7"/>
+          `
+        },
+        velvet: {
+          bg: 'from-[#6C1C27] to-[#4A111A]',
+          badge: 'Red Velvet',
+          svg: `
+            <circle cx="60" cy="54" r="24" fill="#B12A39" stroke="#F4D7DA" stroke-width="1.5"/>
+            <circle cx="50" cy="48" r="3.5" fill="#FFFDF7"/>
+            <circle cx="67" cy="44" r="3" fill="#FFFDF7"/>
+            <circle cx="62" cy="60" r="3.5" fill="#FFFDF7"/>
+            <circle cx="48" cy="61" r="2.5" fill="#FFFDF7"/>
+            <circle cx="74" cy="55" r="2.8" fill="#FFFDF7"/>
+          `
+        },
+        chocchip: {
+          bg: 'from-[#F2E0C4] to-[#DFBF8E]',
+          badge: 'Cip Coklat',
+          svg: `
+            <circle cx="60" cy="54" r="24" fill="#D59A55" stroke="#9C652B" stroke-width="1.5"/>
+            <circle cx="51" cy="46" r="3.2" fill="#3B2314"/>
+            <circle cx="67" cy="45" r="3.5" fill="#3B2314"/>
+            <circle cx="59" cy="56" r="3.2" fill="#3B2314"/>
+            <circle cx="49" cy="62" r="2.8" fill="#3B2314"/>
+            <circle cx="71" cy="60" r="3" fill="#3B2314"/>
+            <circle cx="63" cy="68" r="2.5" fill="#3B2314"/>
+          `
+        },
+        coconut: {
+          bg: 'from-[#FBF4DE] to-[#ECDCAC]',
+          badge: 'Kelapa Klasik',
+          svg: `
+            <circle cx="60" cy="54" r="23" fill="#F3E5B5" stroke="#C9AE63" stroke-width="1.5"/>
+            <circle cx="60" cy="54" r="14" fill="none" stroke="#C9AE63" stroke-width="1.5" stroke-dasharray="3 3"/>
+            <circle cx="60" cy="54" r="5" fill="#C97B63"/>
+          `
+        }
+      };
+      const t = themes[theme] || themes.chocchip;
+
+      const snowyFallbackHtml = `
+        <div class="relative flex h-44 w-full items-center justify-center bg-gradient-to-br from-[#89AD6C] via-[#A9C68E] to-[#DCE8CE] p-2">
+          <div class="flex h-36 w-36 flex-col items-center justify-center rounded-full border-2 border-[#D4AF37] bg-gradient-to-b from-[#9EC082] to-[#E6F0DA] px-2 text-center shadow-md">
+            <span class="rounded-full bg-[#F59E0B] px-2 py-0.5 text-[8px] font-extrabold tracking-wider text-white">DAPUR RAYA</span>
+            <p class="mt-1 font-serif text-sm font-bold leading-none text-[#14453D]">Snowy Pistachio</p>
+            <p class="text-[8px] font-extrabold tracking-widest text-[#9A6B16]">SHORTBREAD</p>
+            <p class="mt-1 text-[7px] leading-tight text-[#1F2E26]">Butter Lurpack, Horlicks, Pistachio, Tepung Gandum, Gula, Coklat Putih</p>
+            <p class="mt-0.5 text-[6.5px] font-semibold text-[#14453D]">Kompleks RPWP, Kajang</p>
+          </div>
+        </div>
+      `;
+
+      const defaultFallbackHtml = `
+        <div class="relative flex h-44 w-full items-center justify-center overflow-hidden bg-gradient-to-br ${t.bg}">
+          <svg viewBox="0 0 120 108" class="h-32 w-32 drop-shadow-md transition-transform duration-300 group-hover:scale-105">
+            ${t.svg}
+          </svg>
+        </div>
+      `;
+
+      const fallbackBlock = theme === 'snowy' ? snowyFallbackHtml : defaultFallbackHtml;
+
+      const mediaHtml = imageSrc
+        ? `
+          <div class="relative h-44 w-full overflow-hidden bg-cream">
+            <img
+              src="${escapeHtml(imageSrc)}"
+              alt="${escapeHtml(productName)}"
+              class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+              onerror="this.parentElement.style.display='none'; this.parentElement.nextElementSibling.style.display='block';"
+            />
+          </div>
+          <div style="display:none;">${fallbackBlock}</div>
+        `
+        : fallbackBlock;
+
+      return `
+        <div class="relative overflow-hidden">
+          ${mediaHtml}
+          <span class="absolute bottom-2.5 left-3 rounded-full bg-white/90 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-emeraldRaya shadow-sm">
+            ${t.badge}
+          </span>
+        </div>
+      `;
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 2800);
+    }
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY_PRODUCTS);
+        if (saved) {
+          products = JSON.parse(saved);
+        } else {
+          products = structuredClone(DEFAULT_PRODUCTS);
+          saveProducts();
+        }
+      } catch (e) {
+        products = structuredClone(DEFAULT_PRODUCTS);
+      }
+    }
+
+    function saveProducts() {
+      localStorage.setItem(STORAGE_KEY_PRODUCTS, JSON.stringify(products));
+    }
+
+    function resetDefaultData() {
+      products = structuredClone(DEFAULT_PRODUCTS);
+      saveProducts();
+      cart = {};
+      renderAll();
+      showToast('Data asal Biskut Raya 2027 telah dipulihkan.');
+    }
+
+    function switchView(view) {
+      const custView = document.getElementById('view-customer');
+      const adminView = document.getElementById('view-admin');
+      const tabCust = document.getElementById('tab-customer');
+      const tabAdmin = document.getElementById('tab-admin');
+
+      if (view === 'customer') {
+        custView.classList.remove('hidden');
+        adminView.classList.add('hidden');
+        tabCust.className = 'flex items-center gap-2 rounded-lg px-3.5 py-2 text-xs font-semibold transition sm:px-4 sm:text-sm bg-emeraldRaya text-ivory shadow-sm';
+        tabAdmin.className = 'hidden items-center gap-2 rounded-lg px-3.5 py-2 text-xs font-semibold transition sm:px-4 sm:text-sm text-emeraldRaya hover:bg-white/60';
+        renderCustomerCatalog();
+        renderCart();
+      } else {
+        custView.classList.add('hidden');
+        adminView.classList.remove('hidden');
+        tabAdmin.className = 'flex items-center gap-2 rounded-lg px-3.5 py-2 text-xs font-semibold transition sm:px-4 sm:text-sm bg-emeraldRaya text-ivory shadow-sm';
+        tabCust.className = 'flex items-center gap-2 rounded-lg px-3.5 py-2 text-xs font-semibold transition sm:px-4 sm:text-sm text-emeraldRaya hover:bg-white/60';
+        renderAdminTable();
+      }
+    }
+
+    function formatRM(num) {
+      return `RM ${Number(num).toFixed(2)}`;
+    }
+
+    function updateQty(productId, delta) {
+      const current = cart[productId] || 0;
+      const next = Math.max(0, current + delta);
+      if (next === 0) {
+        delete cart[productId];
+      } else {
+        cart[productId] = next;
+      }
+      renderCustomerCatalog();
+      renderCart();
+    }
+
+    function clearCart() {
+      cart = {};
+      renderCustomerCatalog();
+      renderCart();
+      showToast('Ringkasan tempahan dikosongkan.');
+    }
+
+    function getCartTotals() {
+      let totalQty = 0;
+      let grandTotal = 0;
+      const items = [];
+
+      products.forEach((p) => {
+        if (!p.active) return;
+        const qty = cart[p.id] || 0;
+        if (qty > 0) {
+          const subtotal = qty * Number(p.price);
+          totalQty += qty;
+          grandTotal += subtotal;
+          items.push({ ...p, qty, subtotal });
+        }
+      });
+
+      return { items, totalQty, grandTotal };
+    }
+
+    function renderCustomerCatalog() {
+      const grid = document.getElementById('catalog-grid');
+      const activeProducts = products.filter((p) => p.active);
+      document.getElementById('active-product-count').textContent = `${activeProducts.length} produk aktif`;
+
+      if (activeProducts.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full rounded-2xl border border-dashed border-goldRaya/50 bg-cream/60 p-10 text-center">
+            <p class="font-serif text-xl font-bold text-emeraldRaya">Tiada produk aktif buat masa ini.</p>
+            <p class="mt-1 text-xs text-ink/70">Sila aktifkan produk melalui tab Pengurusan Produk (Admin).</p>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = activeProducts.map((p) => {
+        const qty = cart[p.id] || 0;
+        return `
+          <div class="group flex flex-col overflow-hidden rounded-2xl border border-goldRaya/30 bg-white shadow-card transition hover:-translate-y-0.5 hover:shadow-soft">
+            ${getCookieIllustration(p)}
+            <div class="flex flex-1 flex-col p-4">
+              <div class="flex items-start justify-between gap-2">
+                <h4 class="font-serif text-xl font-bold leading-snug text-emeraldRaya">${escapeHtml(p.name)}</h4>
+              </div>
+              <p class="mt-1.5 flex-1 text-xs leading-relaxed text-ink/75">${escapeHtml(p.description)}</p>
+              <div class="mt-4 flex items-center justify-between border-t border-cream pt-3">
+                <div>
+                  <p class="text-lg font-bold text-emeraldRaya">${formatRM(p.price)}</p>
+                  <p class="text-[11px] font-medium text-amber-800/80">${p.pieces} keping / balang</p>
+                </div>
+                <div class="flex items-center gap-2 rounded-xl border border-goldRaya/40 bg-cream p-1">
+                  <button
+                    type="button"
+                    aria-label="Kurangkan ${escapeHtml(p.name)}"
+                    onclick="updateQty('${p.id}', -1)"
+                    class="flex h-8 w-8 items-center justify-center rounded-lg bg-white text-base font-bold text-emeraldRaya shadow-sm transition hover:bg-goldSoft/40 active:scale-95"
+                  >−</button>
+                  <span class="w-6 text-center text-sm font-bold text-emeraldRaya">${qty}</span>
+                  <button
+                    type="button"
+                    aria-label="Tambah ${escapeHtml(p.name)}"
+                    onclick="updateQty('${p.id}', 1)"
+                    class="flex h-8 w-8 items-center justify-center rounded-lg bg-emeraldRaya text-base font-bold text-ivory shadow-sm transition hover:bg-emeraldLight active:scale-95"
+                  >+</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderCart() {
+      const { items, totalQty, grandTotal } = getCartTotals();
+      const list = document.getElementById('cart-items-list');
+
+      document.getElementById('hero-cart-count').textContent = totalQty;
+      document.getElementById('cart-total-qty').textContent = `${totalQty} balang`;
+      document.getElementById('cart-grand-total').textContent = formatRM(grandTotal);
+      document.getElementById('qr-total-display').textContent = formatRM(grandTotal);
+
+      if (items.length === 0) {
+        list.innerHTML = `
+          <div class="rounded-xl bg-cream/60 p-4 text-center text-xs text-ink/65">
+            Belum ada biskut dipilih. Tekan butang <strong>+</strong> pada senarai produk di sebelah.
+          </div>
+        `;
+        return;
+      }
+
+      list.innerHTML = items.map((item) => `
+        <div class="flex items-start justify-between gap-2 text-xs">
+          <div>
+            <p class="font-semibold text-emeraldRaya">${escapeHtml(item.name)}</p>
+            <p class="text-ink/65">${item.qty} × ${formatRM(item.price)} (${item.pieces} kpg)</p>
+          </div>
+          <p class="shrink-0 font-bold text-emeraldRaya">${formatRM(item.subtotal)}</p>
+        </div>
+      `).join('');
+    }
+
+    function renderQrCodes() {
+      const customQr = localStorage.getItem(STORAGE_KEY_QR);
+      const html = customQr
+        ? `<img src="${customQr}" alt="DuitNow QR - DAPUR RAYA PRIHATIN" class="w-full h-auto object-contain rounded-lg" />`
+        : DEFAULT_QR_HTML;
+      document.getElementById('customer-qr-container').innerHTML = html;
+      document.getElementById('admin-qr-preview').innerHTML = html;
+    }
+
+    function handleQrUpload(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        localStorage.setItem(STORAGE_KEY_QR, e.target.result);
+        renderQrCodes();
+        showToast('Imej QR Code berjaya dikemaskini!');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function removeCustomQr() {
+      localStorage.removeItem(STORAGE_KEY_QR);
+      document.getElementById('qr-file-input').value = '';
+      renderQrCodes();
+      showToast('Kembali menggunakan QR Code contoh.');
+    }
+
+    function buildOrderSummaryText() {
+      const name = document.getElementById('cust-name').value.trim();
+      const phone = document.getElementById('cust-phone').value.trim();
+      const date = document.getElementById('cust-date').value;
+      const paid = document.getElementById('payment-confirmed').checked;
+      const { items, totalQty, grandTotal } = getCartTotals();
+
+      const itemLines = items.map(
+        (i, idx) => `${idx + 1}. ${i.name} (${i.qty} balang × RM${i.price.toFixed(2)}) = RM${i.subtotal.toFixed(2)}`
+      ).join('\n');
+
+      return `Salam Dapur Raya (RPWP), saya ingin membuat tempahan *Biskut Raya 2027*:\n\n` +
+        `👤 *Nama:* ${name || '-'}\n` +
+        `📞 *No. Telefon:* ${phone || '-'}\n` +
+        `📅 *Tarikh Pengambilan:* ${date || '-'}\n\n` +
+        `📦 *Senarai Tempahan (${totalQty} balang):*\n${itemLines}\n\n` +
+        `💰 *Jumlah Bayaran:* RM ${grandTotal.toFixed(2)}\n` +
+        `🧾 *Status Bayaran QR:* ${paid ? 'Sudah bayar / resit disimpan' : 'Akan dihantar sebentar lagi'}\n\n` +
+        `Terima kasih!`;
+    }
+
+    function handleCheckoutSubmit(event) {
+      event.preventDefault();
+      const { items, totalQty, grandTotal } = getCartTotals();
+      if (items.length === 0) {
+        showToast('Sila pilih sekurang-kurangnya 1 balang biskut dahulu.');
+        return;
+      }
+
+      const name = document.getElementById('cust-name').value.trim();
+      const phone = document.getElementById('cust-phone').value.trim();
+      const date = document.getElementById('cust-date').value;
+      const paid = document.getElementById('payment-confirmed').checked;
+
+      lastOrderText = buildOrderSummaryText();
+
+      const receiptBody = document.getElementById('modal-receipt-body');
+      receiptBody.innerHTML = `
+        <div class="grid grid-cols-2 gap-2 border-b border-cream pb-3 text-xs">
+          <div><span class="text-ink/60">Nama:</span><br><strong class="text-emeraldRaya">${escapeHtml(name)}</strong></div>
+          <div><span class="text-ink/60">Telefon:</span><br><strong class="text-emeraldRaya">${escapeHtml(phone)}</strong></div>
+          <div><span class="text-ink/60">Tarikh Ambil:</span><br><strong class="text-emeraldRaya">${escapeHtml(date)}</strong></div>
+          <div><span class="text-ink/60">Status Bayaran:</span><br><strong class="text-emeraldRaya">${paid ? 'Selesai / Resit Disimpan' : 'Belum disahkan'}</strong></div>
+        </div>
+        <div class="space-y-1.5 text-xs">
+          ${items.map((i) => `
+            <div class="flex justify-between">
+              <span>${escapeHtml(i.name)} × ${i.qty}</span>
+              <span class="font-semibold text-emeraldRaya">${formatRM(i.subtotal)}</span>
+            </div>
+          `).join('')}
+        </div>
+        <div class="flex items-center justify-between border-t border-goldRaya/30 pt-3">
+          <span class="font-semibold text-ink">Jumlah (${totalQty} balang)</span>
+          <span class="font-serif text-2xl font-bold text-emeraldRaya">${formatRM(grandTotal)}</span>
+        </div>
+      `;
+
+      const modal = document.getElementById('confirm-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+
+      // Automatically trigger WhatsApp order summary to +60177356219 on order submission
+      openWhatsAppLink(WHATSAPP_ADMIN_PHONE);
+    }
+
+    function openWhatsAppLink(phoneNumber = WHATSAPP_ADMIN_PHONE) {
+      const text = encodeURIComponent(lastOrderText || buildOrderSummaryText());
+      window.open(`https://wa.me/${phoneNumber}?text=${text}`, '_blank');
+    }
+
+    function copySummaryText() {
+      const text = lastOrderText || buildOrderSummaryText();
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      document.body.appendChild(textarea);
+      textarea.select();
+      document.execCommand('copy');
+      document.body.removeChild(textarea);
+      showToast('Summary order berjaya disalin!');
+    }
+
+    function closeConfirmModal() {
+      const modal = document.getElementById('confirm-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // ==================== ADMIN FUNCTIONS ====================
+    function renderAdminTable() {
+      const tbody = document.getElementById('admin-products-tbody');
+      document.getElementById('admin-total-count').textContent = `${products.length} produk`;
+
+      tbody.innerHTML = products.map((p) => `
+        <tr class="transition hover:bg-cream/40">
+          <td class="px-5 py-3.5">
+            <p class="font-semibold text-emeraldRaya">${escapeHtml(p.name)}</p>
+            <p class="line-clamp-1 max-w-xs text-xs text-ink/60">${escapeHtml(p.description)}</p>
+          </td>
+          <td class="px-4 py-3.5 font-semibold text-emeraldRaya">${formatRM(p.price)}</td>
+          <td class="px-4 py-3.5 text-ink/80">${p.pieces} keping</td>
+          <td class="px-4 py-3.5">
+            <button
+              type="button"
+              onclick="toggleProductActive('${p.id}')"
+              class="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold transition ${
+                p.active
+                  ? 'bg-emeraldRaya/10 text-emeraldRaya hover:bg-emeraldRaya/20'
+                  : 'bg-gray-200 text-gray-600 hover:bg-gray-300'
+              }"
+            >
+              <span class="h-2 w-2 rounded-full ${p.active ? 'bg-emeraldRaya' : 'bg-gray-500'}"></span>
+              ${p.active ? 'Aktif' : 'Tidak Aktif'}
+            </button>
+          </td>
+          <td class="px-5 py-3.5 text-right">
+            <div class="inline-flex items-center gap-2">
+              <button
+                type="button"
+                onclick="openEditModal('${p.id}')"
+                class="rounded-lg border border-goldRaya/40 bg-cream px-2.5 py-1 text-xs font-semibold text-emeraldRaya hover:bg-goldSoft/40"
+              >Sunting</button>
+              <button
+                type="button"
+                onclick="deleteProduct('${p.id}')"
+                class="rounded-lg border border-red-200 bg-red-50 px-2.5 py-1 text-xs font-semibold text-red-700 hover:bg-red-100"
+              >Padam</button>
+            </div>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function handleAddProduct(event) {
+      event.preventDefault();
+      const name = document.getElementById('new-name').value.trim();
+      const price = parseFloat(document.getElementById('new-price').value);
+      const pieces = parseInt(document.getElementById('new-pieces').value, 10);
+      const description = document.getElementById('new-desc').value.trim();
+      const theme = document.getElementById('new-theme').value;
+      const imageFile = document.getElementById('new-image-file').files?.[0];
+
+      const saveNewProduct = (imageData) => {
+        const newProduct = {
+          id: 'prod-' + Date.now(),
+          name,
+          price,
+          pieces,
+          description,
+          theme,
+          image: imageData || '',
+          active: true
+        };
+
+        products.push(newProduct);
+        saveProducts();
+        event.target.reset();
+        renderAll();
+        showToast(`Produk "${name}" berjaya ditambah.`);
+      };
+
+      if (imageFile) {
+        const reader = new FileReader();
+        reader.onload = (e) => saveNewProduct(e.target.result);
+        reader.readAsDataURL(imageFile);
+      } else {
+        saveNewProduct('');
+      }
+    }
+
+    function toggleProductActive(id) {
+      const p = products.find((item) => item.id === id);
+      if (!p) return;
+      p.active = !p.active;
+      if (!p.active && cart[id]) {
+        delete cart[id];
+      }
+      saveProducts();
+      renderAll();
+      showToast(`"${p.name}" kini ${p.active ? 'Aktif' : 'Tidak Aktif'}.`);
+    }
+
+    function openEditModal(id) {
+      const p = products.find((item) => item.id === id);
+      if (!p) return;
+      document.getElementById('edit-id').value = p.id;
+      document.getElementById('edit-name').value = p.name;
+      document.getElementById('edit-price').value = p.price;
+      document.getElementById('edit-pieces').value = p.pieces;
+      document.getElementById('edit-desc').value = p.description;
+      document.getElementById('edit-image-file').value = '';
+      const modal = document.getElementById('edit-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeEditModal() {
+      const modal = document.getElementById('edit-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function handleSaveEdit(event) {
+      event.preventDefault();
+      const id = document.getElementById('edit-id').value;
+      const p = products.find((item) => item.id === id);
+      if (!p) return;
+      p.name = document.getElementById('edit-name').value.trim();
+      p.price = parseFloat(document.getElementById('edit-price').value);
+      p.pieces = parseInt(document.getElementById('edit-pieces').value, 10);
+      p.description = document.getElementById('edit-desc').value.trim();
+
+      const imageFile = document.getElementById('edit-image-file').files?.[0];
+      const finishSave = () => {
+        saveProducts();
+        closeEditModal();
+        renderAll();
+        showToast(`Produk "${p.name}" telah dikemaskini.`);
+      };
+
+      if (imageFile) {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          p.image = e.target.result;
+          finishSave();
+        };
+        reader.readAsDataURL(imageFile);
+      } else {
+        finishSave();
+      }
+    }
+
+    function deleteProduct(id) {
+      const p = products.find((item) => item.id === id);
+      if (!p) return;
+      products = products.filter((item) => item.id !== id);
+      delete cart[id];
+      saveProducts();
+      renderAll();
+      showToast(`Produk "${p.name}" telah dipadam.`);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function renderAll() {
+      renderCustomerCatalog();
+      renderCart();
+      renderAdminTable();
+      renderQrCodes();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      // Set default pickup date to tomorrow
+      const dateInput = document.getElementById('cust-date');
+      const tomorrow = new Date(Date.now() + 86400000).toISOString().split('T')[0];
+      dateInput.value = tomorrow;
+      dateInput.min = new Date().toISOString().split('T')[0];
+      renderAll();
+
+      // Buka paparan Admin jika URL mengandungi #admin
+      if (window.location.hash === '#admin') {
+        switchView('admin');
+      }
+    });
+  </script>
+</body>
+</html>
